@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Playwright output (CI uploads the report as an artefact)
+03-ui-automation-playwright/test-results/
+03-ui-automation-playwright/playwright-report/
+03-ui-automation-playwright/blob-report/
+
+# JMeter output from local runs (a sample report is kept in 04-performance-testing-jmeter/sample-report)
+04-performance-testing-jmeter/results/
+04-performance-testing-jmeter/report/
+*.jtl
+jmeter.log
+
+# Secrets and local settings
+.env
+*.env
+*.properties.local
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
