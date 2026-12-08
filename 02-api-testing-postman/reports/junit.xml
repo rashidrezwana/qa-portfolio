@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Restful Booker API tests" tests="12" time="3.343">
+  <testsuite name="01 Health check / Service is up" id="5299a45d-8d5f-4336-ac9e-c32cacdb182c" timestamp="2026-12-08T04:02:09.380Z" tests="2" failures="0" errors="0" time="0.753">
+    <testcase name="Status code is 201" time="0.753" classname="01HealthCheckServiceIsUp"/>
+    <testcase name="Response time is under 5 s" time="0.753" classname="01HealthCheckServiceIsUp"/>
+  </testsuite>
+  <testsuite name="02 Create and read a booking / Create booking with valid data" id="b92d0217-6561-4873-b1db-ca2514319dbb" timestamp="2026-12-08T04:02:09.380Z" tests="4" failures="0" errors="0" time="0.240">
+    <testcase name="Status code is 200" time="0.240" classname="02CreateAndReadABookingCreateBookingWithValidData"/>
+    <testcase name="Response has a numeric bookingid" time="0.240" classname="02CreateAndReadABookingCreateBookingWithValidData"/>
+    <testcase name="Saved booking matches the request" time="0.240" classname="02CreateAndReadABookingCreateBookingWithValidData"/>
+    <testcase name="Booking matches the JSON schema" time="0.240" classname="02CreateAndReadABookingCreateBookingWithValidData"/>
+  </testsuite>
+  <testsuite name="02 Create and read a booking / Get the created booking by ID" id="2d7348b8-6a7a-4b8d-bca9-60279de0c67f" timestamp="2026-12-08T04:02:09.380Z" tests="3" failures="0" errors="0" time="0.232">
+    <testcase name="Status code is 200" time="0.232" classname="02CreateAndReadABookingGetTheCreatedBookingById"/>
+    <testcase name="Returns the booking that was created" time="0.232" classname="02CreateAndReadABookingGetTheCreatedBookingById"/>
+    <testcase name="Booking matches the JSON schema" time="0.232" classname="02CreateAndReadABookingGetTheCreatedBookingById"/>
+  </testsuite>
+  <testsuite name="02 Create and read a booking / Filter bookings by first and last name" id="169ffa97-e39e-47c3-b90e-e563c78060a1" timestamp="2026-12-08T04:02:09.380Z" tests="3" failures="0" errors="0" time="0.239">
+    <testcase name="Status code is 200" time="0.239" classname="02CreateAndReadABookingFilterBookingsByFirstAndLastName"/>
+    <testcase name="Result is a list" time="0.239" classname="02CreateAndReadABookingFilterBookingsByFirstAndLastName"/>
+    <testcase name="List contains the created booking" time="0.239" classname="02CreateAndReadABookingFilterBookingsByFirstAndLastName"/>
+  </testsuite>
+  <testsuite name="02 Create and read a booking / Get all bookings" id="b6e703a3-0570-418f-ae11-f127d5e590fa" timestamp="2026-12-08T04:02:09.380Z" tests="3" failures="0" errors="0" time="0.234">
+    <testcase name="Status code is 200" time="0.234" classname="02CreateAndReadABookingGetAllBookings"/>
+    <testcase name="Every item has a numeric bookingid" time="0.234" classname="02CreateAndReadABookingGetAllBookings"/>
+    <testcase name="Response time is under 5 s" time="0.234" classname="02CreateAndReadABookingGetAllBookings"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Get a booking that does not exist" id="2ac2d1a4-6972-4f6a-b63a-5f5834b9115e" timestamp="2026-12-08T04:02:09.380Z" tests="1" failures="0" errors="0" time="0.231">
+    <testcase name="Status code is 404" time="0.231" classname="03NegativeAndSecurityGetABookingThatDoesNotExist"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Update booking without a token is refused" id="20195eb1-5751-433e-82a5-b564fb3c6148" timestamp="2026-12-08T04:02:09.380Z" tests="1" failures="0" errors="0" time="0.234">
+    <testcase name="Status code is 403" time="0.234" classname="03NegativeAndSecurityUpdateBookingWithoutATokenIsRefused"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Partial update without a token is refused" id="c5fe014a-ed9f-4914-9ba9-cf7cb1bc3499" timestamp="2026-12-08T04:02:09.380Z" tests="1" failures="0" errors="0" time="0.235">
+    <testcase name="Status code is 403" time="0.235" classname="03NegativeAndSecurityPartialUpdateWithoutATokenIsRefused"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Delete booking without a token is refused" id="fc6e49c2-aa63-4bca-a983-2cb13dd9eb21" timestamp="2026-12-08T04:02:09.380Z" tests="1" failures="0" errors="0" time="0.234">
+    <testcase name="Status code is 403" time="0.234" classname="03NegativeAndSecurityDeleteBookingWithoutATokenIsRefused"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Booking still unchanged after refused requests" id="5d20cdd3-df78-45ff-9e84-6c2751f9d458" timestamp="2026-12-08T04:02:09.380Z" tests="2" failures="0" errors="0" time="0.233">
+    <testcase name="Status code is 200" time="0.233" classname="03NegativeAndSecurityBookingStillUnchangedAfterRefusedRequests"/>
+    <testcase name="First name and price were not changed" time="0.233" classname="03NegativeAndSecurityBookingStillUnchangedAfterRefusedRequests"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Create booking with missing required fields" id="abe27077-8e11-4712-87ad-dd56b85f5f84" timestamp="2026-12-08T04:02:09.380Z" tests="2" failures="0" errors="0" time="0.234">
+    <testcase name="Booking is not created" time="0.234" classname="03NegativeAndSecurityCreateBookingWithMissingRequiredFields"/>
+    <testcase name="Server error is not leaked as a stack trace" time="0.234" classname="03NegativeAndSecurityCreateBookingWithMissingRequiredFields"/>
+  </testsuite>
+  <testsuite name="03 Negative and security / Request without JSON Accept header" id="540d6321-a2e3-4a1c-940c-f7183dacde1b" timestamp="2026-12-08T04:02:09.380Z" tests="1" failures="0" errors="0" time="0.244">
+    <testcase name="Request is not served as JSON" time="0.244" classname="03NegativeAndSecurityRequestWithoutJsonAcceptHeader"/>
+  </testsuite>
+</testsuites>

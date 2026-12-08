@@ -1,0 +1,16 @@
+{
+  "name": "ui-automation-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI test automation for the TodoMVC demo app with Playwright and the page object model",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "author": "Rezwana Rashid",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
